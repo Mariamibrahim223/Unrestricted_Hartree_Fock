@@ -1,19 +1,28 @@
-# Unrestricted Hartree–Fock (`Unrestricted_Hartree_Fock`)
+# Unrestricted Hartree–Fock (UHF) Solver from Scratch
 
-Numerical implementation of the **Unrestricted Hartree–Fock (UHF)** method for studying spin-polarized and open-shell electronic systems where $\alpha$ and $\beta$ spin orbitals have distinct spatial parts.
+A Python Jupyter notebook implementing an **Unrestricted Hartree–Fock (UHF)** self-consistent field (SCF) calculation from foundational Gaussian integrals to electronic energy evaluation and 3D electron density visualization.
 
-## Physical & Mathematical Overview
-- Solves the coupled Pople–Nesbet / UHF Roothaan–Hall equations for $\alpha$ and $\beta$ density matrices.
-- Tracks total electronic energy, spin contamination $\langle \hat{S}^2 \rangle$, and self-consistent field (SCF) convergence.
+## Overview
 
-## Repository Structure
-- `src/` — Core SCF loop, Fock matrix construction, and spin-orbital routines
-- `tests/` — Validation cases and convergence checks
-- `examples/` — Sample input configurations and output scripts
-- `docs/` — Notes on equations, notation, and derivations
+This notebook walks through the theoretical setup and numerical implementation of UHF for open-shell / spin-resolved electronic structure calculations:
+- **Mean-Field / UHF Formulation:** Separates $\alpha$ and $\beta$ spin density matrices and Fock operators during SCF iterations.
+- **Gaussian Integral Evaluation:** Computes overlap, kinetic energy, nuclear attraction, and four-center electron–electron repulsion integrals over Gaussian primitives.
+- **SCF Convergence & Energetics:** Iterates spin density matrices until convergence, tracking energy/density changes and total energy (e.g., `E_total = -0.6450767503481968` for the test system).
+- **3D Visualization:** Renders interactive 3D electron density plots using **Plotly** around nuclear positions (such as hydrogen nuclei along `z = ±0.74`).
 
-## Getting Started
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/](https://github.com/)<username>/Unrestricted_Hartree_Fock.git
-   cd Unrestricted_Hartree_Fock
+## Dependencies
+
+- `numpy`
+- `scipy` (if used for special functions / linear algebra helpers)
+- `plotly`
+- `jupyter` / IPython
+
+## Usage
+
+1. Open the notebook in Jupyter or VS Code.
+2. Run the cells sequentially to build the basis/integral routines, execute the UHF SCF loop, inspect convergence and total energy, and generate the 3D Plotly electron density plot.
+
+## Notes & Future Work
+
+- **Integral & SCF Refinements:** Verify atom-to-coordinate index mapping in nuclear attraction routines, clean up redundant intermediate variables, and return nuclear/total energies alongside converged $\alpha$ and $\beta$ molecular orbital coefficients for property analysis.
+- **Extensions:** Add bond-length potential energy curve scans, basis-set comparisons, or DIIS convergence acceleration.
